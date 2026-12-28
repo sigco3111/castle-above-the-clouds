@@ -1,40 +1,76 @@
-# Castle above the clouds
+# 구름 위의 성 (Castle above the clouds)
 
-![The castle on its cliff above the clouds](preview.jpg)
+![구름 위 절벽에 선 성 — 원작 스크린샷](preview.jpg)
 
-A realistic medieval castle in the sky that runs in your browser. Walk through it, talk to the people who live there, collect things, follow quests, and ride a dragon.
+하늘에 떠 있는 중세 성을 직접 걸어 다니는 3D 탐험 게임입니다. 성 안 사람들과 이야기하고, 물건을 모아 건네고, 퀘스트를 따라가다 보면 성이 왜 하늘에 있는지에 닿게 됩니다. 마지막에는 드래곤을 타고 성 밖을 날 수 있습니다.
 
-**[Open the castle](https://kiaramarku.github.io/castle-above-the-clouds/)** (best on a computer)
+- 원작: [KiaraMarku/castle-above-the-clouds](https://github.com/KiaraMarku/castle-above-the-clouds) (Kiara Marku, Claude Opus 5.6, three.js)
+- 한국어판: [sigco3111/castle-above-the-clouds](https://github.com/sigco3111/castle-above-the-clouds) · 플레이: https://sigco3111.github.io/castle-above-the-clouds/
+- 설치도 빌드도 없습니다. 폴더를 정적 호스팅에 올리면 그대로 동작합니다.
 
-Made by [Kiara Marku](https://github.com/KiaraMarku) with [Claude](https://claude.com), using the new Opus 5.6 model, and [three.js](https://threejs.org).
+> 스크린샷은 원작 README의 이미지입니다(원작 자료). 컴퓨터에서 보는 것이 가장 좋습니다.
 
-## Make your own world
+## 게임 내용
 
-This project is open source. Star it, fork it, and change whatever you want.
+- **걷기**: 바닥을 탭하면 걸어가고, 문을 탭하면 지나갑니다. 왕족과 기사를 탭하면 대화가 시작됩니다.
+- **대화**: 왕, 왕비, 왕자와 그의 아내, 탑의 공주, 마녀 공주, 배우, 예언자, 순례자, 기사 셋, 그리고 얼굴 없는 왕비까지 13명. 질문을 골라 묻고, 되돌려 줄 대답을 고르면 아는 것이 늘어납니다.
+- **퀘스트 5개**: 어둠 속의 수정, 흰 장미, 드래곤을 위한 빵, 독이 든 잔, 우연한 사과. 퀘스트 메뉴가 지금 할 일과 가장 가까운 장소를 알려줍니다.
+- **상자**: 성 안의 장미, 빵, 사과, 은잔, 레몬, 수정을 가질 수 있고, 대화 중에 원하는 사람에게 건넬 수 있습니다. 누구에게 무엇을 주느냐에 따라 반응이 다릅니다.
+- **수정 구슬과 분수**: 수정 구슬은 앞으로 일어날 장면을 보여주고, 분수에 동전을 던지면 소원이 하나 나옵니다.
+- **서재**: 일곱 권의 책을 읽을 수 있습니다. 성의 역사와 등장인물의 사정이 여기에 흩어져 있습니다.
+- **드래곤**: 이름을 짓고 타고 날 수 있습니다. 성 밖에서 성 전체를 볼 수 있습니다.
 
-```
-git clone https://github.com/KiaraMarku/castle-above-the-clouds.git
+## 조작
+
+| 입력 | 동작 |
+|---|---|
+| 바닥 클릭/탭 | 그 자리로 걸어가기 |
+| 문 클릭 | 방 이동 |
+| 사람 클릭 | 대화 |
+| W A S D / 드래그 | 걷기·비행 조종 |
+| Space, C | 드래곤 상승·하강, 불 뿜기 |
+| Esc / 메뉴 버튼 | 메뉴, 퀘스트, 상자, 설정 |
+
+## 구현된 시스템 상세
+
+- **방과 동선**: 성문, 성문 계단, 안뜰, 대연회장, 복도, 침실, 왕실의 방, 회랑, 서재, 부엌, 예배당, 장미 탑, 성벽 산책로, 육교 등 방마다 좌표와 문 연결이 정의되어 있습니다.
+- **대화 그래프**: 인물마다 첫 만남·재방문 대사, 작별 인사, 질문 목록이 있고, 질문에는 선행 지식 조건(`n`), 알게 되는 것(`id`), 되돌려 줄 대답(`c`)이 붙습니다. 대답에 따라 이후 대화가 달라집니다.
+- **선물 반응**: 같은 장미라도 왕, 왕비, 왕자, 마녀, 얼굴 없는 왕비에게 각각 다른 대사가 나옵니다. 특정 조건에서는 특별한 반응이 나옵니다.
+- **퀘스트 진행**: 퀘스트마다 시작·완료 조건이 되는 지식 플래그가 있고, 단계별로 "지금 할 일"과 "가까운 장소"를 계산해 보여줍니다.
+- **3D**: three.js로 성 전체를 실시간 렌더링합니다. 시간대(낮·황금 시간·달빛)와 시점(성 전체, 밖에서, 천천히 회전)을 바꿀 수 있습니다.
+
+## 기술 상세
+
+| 파일 | 역할 |
+|---|---|
+| `index.html` | 페이지, 조명, 렌더링, UI |
+| `talk.js` | 인물, 대사, 퀘스트, 아이템, 책, 수정 구슬 장면 |
+| `life.js` | 사람, 문, 드래곤, 소리, 움직이는 모든 것 |
+| `nav.js` | 성 안 길찾기 |
+
+- three.js 기반, 빌드 없음. 모델·텍스처·사운드는 저장소에 포함되어 있습니다.
+- 한국어판 변경점: 대화 13명 전체, 선물 반응, 퀘스트 이름과 단계, 아이템 이름과 설명, 책 7권, 수정 구슬 장면, 방 이름과 조작 안내, 메뉴 문구를 번역했습니다. Noto Sans KR / Noto Serif KR 폰트 추가, `lang="ko"`.
+- 드래곤 이름(Bramble, Ember, Frost, Vesper, Solenne, Rosalind)은 고유 이름이라 원문 그대로 두었습니다.
+
+## 실행
+
+```bash
+git clone https://github.com/sigco3111/castle-above-the-clouds.git
 cd castle-above-the-clouds
 python3 -m http.server
 ```
 
-Then open http://localhost:8000. There is nothing to install or build.
+그리고 http://localhost:8000 을 엽니다. 설치할 것도, 빌드할 것도 없습니다.
 
-- `talk.js`: the characters, what they say, the quests and the objects. Start here, it is the easiest file to change
-- `life.js`: people, doors, dragon, sounds and everything that moves
-- `index.html`: the page, the light and the rendering
-- `nav.js`: how you find your way around the castle
+## 라이선스와 크레딧
 
-## Licence
-
-The code is under the [MIT licence](LICENSE). The 3D models are not: they keep the licences below, so keep the credits if you use them.
-
-| Models | Author | Licence |
-| --- | --- | --- |
-| The queen, the prince, his wife, the witch princess, the tower princess | Kiara Marku | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Ivorae](https://sketchfab.com/3d-models/ivorae-the-faceless-queen-aa8b7dd2a24540728e7c8bcdd47926cb), [Alderic](https://sketchfab.com/3d-models/alderic-the-sovereign-king-dd5502e4eca64b9f8e4b0ba357831b06), [Elysavra](https://sketchfab.com/3d-models/elysavra-the-emerald-court-princess-888290bef223497ca7e00d1fc0d43ead), [Ordeval](https://sketchfab.com/3d-models/ordeval-the-gilded-lionheart-f13b4ac4767a4904b52566391e4699a1), [Eirvanna](https://sketchfab.com/3d-models/eirvanna-the-ivory-frost-oracle-8956fbef43bf4db9a9cae95987bab55b), adapted | [6 (Atahan3D)](https://sketchfab.com/Atahan3D) | CC BY 4.0 |
-| [Theodora](https://sketchfab.com/3d-models/princess-nun-royal-queen-74b7fd7e20db45438ca7516911257c89), adapted | [Prozone](https://sketchfab.com/Furnitures) | CC BY 4.0 |
-| [Knights](https://sketchfab.com/3d-models/medieval-knight-sculpture-game-ready-6cdd055b4afa41eb9360dbbfe75c7f10), adapted | [by__Rx](https://sketchfab.com/by__Rx) | CC BY 4.0 |
-| [Guards](https://sketchfab.com/3d-models/fuse-civilian-1-6fc4bddf4d364e6b9fa2f050011e03ce) and [servants](https://sketchfab.com/3d-models/fuse-civilian-2-671bd73d045f47b4952fe2899772e124), adapted | [Leonardo Carvalho](https://sketchfab.com/livrosparacriancas) | CC BY 4.0 |
-| Icons, some adapted | Lorc, Delapouite and contributors, [game-icons.net](https://game-icons.net) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Stone, props and sounds | | Public domain |
+- 코드: MIT (원작 Kiara Marku).
+- 3D 모델은 MIT가 아닙니다. 원작 크레딧을 그대로 유지했습니다.
+  - 여왕, 왕자, 왕자의 아내, 마녀 공주, 탑의 공주: Kiara Marku, CC BY 4.0
+  - Ivorae, Alderic, Elysavra, Ordeval, Eirvanna (각색): 6 (Atahan3D), CC BY 4.0
+  - Theodora (각색): Prozone, CC BY 4.0
+  - 기사 (각색): by__Rx, CC BY 4.0
+  - 경비병·하인 (각색): Leonardo Carvalho, CC BY 4.0
+  - 아이콘 일부 (각색): Lorc, Delapouite 외, game-icons.net, CC BY 3.0
+  - 돌, 소품, 사운드: 퍼블릭 도메인
+- 한국어 번역: sigco3111.
