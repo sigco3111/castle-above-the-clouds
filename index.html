@@ -263,7 +263,7 @@ let fly=null;const go=(i,now)=>{const[p,q]=VW[i],to=new T.Vector3(...p),tg=new T
 const spin=v=>{ctl.autoRotate=v;$('#spin').setAttribute('aria-pressed',v)};if(matchMedia('(prefers-reduced-motion:reduce)').matches)spin(false);
 ctl.addEventListener('start',()=>{fly=null;spin(false)});
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLight(b.dataset.l));$('#sunq').onclick=()=>setLight({golden:'day',day:'night',night:'golden'}[cur]);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(G&&G.mode!='look')G.set('look');spin(false);if(G)G.menu(false);go(+b.dataset.v)});$('#spin').onclick=()=>spin(!ctl.autoRotate);
-step('Hanging the banners');
+step('현수막을 거는 중');
 /* ---------- loop ---------- */
 let last=0,n=0,acc=0,run=true;const orbit=dt=>{
  if(fly){fly.k=Math.min(1,fly.k+dt/2.4);const e=fly.k<.5?4*fly.k**3:1-Math.pow(2-2*fly.k,3)/2;const r0=fly.a.clone().sub(fly.c),r1=fly.b.clone().sub(fly.d),s0=new T.Spherical().setFromVector3(r0),s1=new T.Spherical().setFromVector3(r1);let dth=s1.theta-s0.theta;dth=Math.atan2(Math.sin(dth),Math.cos(dth));const m=new T.Spherical(s0.radius+(s1.radius-s0.radius)*e,s0.phi+(s1.phi-s0.phi)*e,s0.theta+dth*e);ctl.target.lerpVectors(fly.c,fly.d,e);cam.position.setFromSpherical(m).add(ctl.target);if(fly.k==1)fly=null}
@@ -278,7 +278,7 @@ window.__c={get G(){return G},async shot(o){run=false;if(o.l)setLight(o.l);if(o.
 requestAnimationFrame(t=>{last=t;loop(t)});
 const kitA=await unpack('kit.bin'),kit={bytes:n=>{const e=kitA.H[n];return kitA.arr(Uint8Array,e)}},imB=async n=>{img[n]=await createImageBitmap(new Blob([kit.bytes(n)],{type:'image/jpeg'}),{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'})};
 const life=await import('./life.js');G=await life.start({T,H,L2:await unpack('life.bin'),X,U,scene,cam,cv,R,ctl,tex,img,im,imB,kit,arr,mesh,patch,std,mats,DSH,LIGHT,render,$,say,go,size,spin,built,c1m,c2m,bytes,unpack,getLight:()=>cur,lost:()=>{hist=0},step});
-step('Opening the gate');await new Promise(r=>setTimeout(r,60));window.__got=got;
+step('성문을 여는 중');await new Promise(r=>setTimeout(r,60));window.__got=got;
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));$('#load i').style.width='100%';const cv_=$('#cover');cv_.classList.add('off');setTimeout(()=>cv_.remove(),900);G.arrive();
 };
 boot().catch(e=>{console.error(e);const st=$('#step');(st?t=>{st.textContent=t;$('#load').remove()}:say)('The 3D model could not start on this device. '+(e.message||''))});
